@@ -1,8 +1,10 @@
 [package]
-publish = false
 name = "gpui-kms-mode"
 description = "Driver-independent DRM and Vulkan display mode selection"
 version = "0.1.0-experimental"
+repository = "https://github.com/ignito-dev/gpui-kms"
+publish = ["crates-io"]
+keywords = ["linux", "drm", "kms", "vulkan"]
 edition = "2024"
 license = "MIT"
 

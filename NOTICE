@@ -16,8 +16,8 @@ from gpui_platform_linux 0.3.0 for the KMS event loop and input devices.
 
 The source package includes a modified gpui_renderer_wgpu 0.3.0 in
 packages/gpui-kms-renderer. The gpui-kms contributors renamed and
-versioned the package, removed upstream benchmarks and dependencies used
-only for development, and disabled the standalone renderer test target.
+versioned the package, removed upstream benchmarks and their dependencies, and
+made renderer tests available through Cargo’s --all-targets option.
 The renderer accepts a caller-created surface through new_with_surface.
 The text system omits tests requiring upstream font assets and clarifies
 the fallback for icon fonts. Shader and retry comments explain the

@@ -1,20 +1,19 @@
-# Modified by the gpui-kms contributors to rename the package and omit upstream benchmarks and dev dependencies.
+# Modified by the gpui-kms contributors to rename the package and omit upstream benchmarks and their dependencies.
 [package]
 edition = "2024"
 name = "gpui-kms-renderer"
 version = "0.1.0-experimental"
+repository = "https://github.com/ignito-dev/gpui-kms"
+publish = ["crates-io"]
+keywords = ["gpui", "wgpu", "kms"]
 build = false
-publish = false
 autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
-description = "A wgpu renderer for GPUI"
-readme = false
+description = "GPUI 0.3.0 wgpu renderer adapted for caller-provided surfaces in gpui-kms"
 license = "Apache-2.0"
-repository = "https://github.com/zed-industries/gpui"
-resolver = "2"
 
 [features]
 bench-support = [
@@ -148,6 +147,12 @@ features = ["HtmlCanvasElement"]
 version = "31.0.1"
 features = ["webgl"]
 default-features = false
+
+# Only the renderer test harness needs headless rendering and shader validation.
+[dev-dependencies]
+gpui = { version = "=0.3.0", default-features = false, features = ["test-support"] }
+image = { version = "0.25.1", default-features = false }
+naga = { version = "31.0.1", features = ["wgsl-in"] }
 
 [lints.cargo]
 unused_dependencies = "allow"

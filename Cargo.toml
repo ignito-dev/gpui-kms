@@ -1,15 +1,20 @@
 [workspace]
 resolver = "3"
-members = ["packages/gpui-kms-mode"]
-exclude = ["probe", "packages/gpui-kms-renderer"]
+members = ["packages/gpui-kms-mode", "packages/gpui-kms-renderer"]
+exclude = ["probe"]
 
 [package]
 name = "gpui-kms"
 description = "Fullscreen GPUI applications on Linux DRM/KMS with Vulkan and libinput"
 version = "0.1.0-experimental"
+repository = "https://github.com/ignito-dev/gpui-kms"
+publish = ["crates-io"]
+readme = "packaging/crates-io.md"
+keywords = ["gpui", "linux", "kms", "drm", "vulkan"]
+categories = ["gui", "rendering"]
+include = ["src/**", "examples/**", "tests/**", "LICENSE", "LICENSE-APACHE", "NOTICE", "packaging/crates-io.md"]
 edition = "2024"
 license = "MIT AND Apache-2.0"
-publish = false
 
 [features]
 default = []

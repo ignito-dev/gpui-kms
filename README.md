@@ -38,13 +38,15 @@ Tap the counter to increment it. Tap **EXIT**, then **CONFIRM EXIT** to quit.
 
 ## Build your own app
 
-Add gpui-kms to your project's `Cargo.toml`. Adjust the path to your
-checkout or extracted source directory.
+Add the experimental release to your project’s `Cargo.toml`.
 
 ```toml
 [dependencies]
-gpui-kms = { path = "../gpui-kms-0.1.0-experimental" }
+gpui-kms = "=0.1.0-experimental"
 ```
+
+For a local checkout, use `gpui-kms = { path = "../gpui-kms" }` instead
+and adjust the path to your source directory.
 
 1. Copy [the counter example](examples/standalone.rs) to a new project's `src/main.rs`.
 2. Run `cargo run -- --check` in your project.
