@@ -8,7 +8,7 @@ Python 3.11 or newer, Rust documentation for the active toolchain,
 cargo fetch --locked
 cargo fetch --locked --manifest-path probe/Cargo.toml
 scripts/package-source.py
-scripts/package-linux.py dist/gpui-kms-0.1.0-experimental.1.tar.gz
+scripts/package-linux.py dist/gpui-kms-0.1.0-experimental.tar.gz
 (cd dist && sha256sum -c SHA256SUMS)
 ```
 
@@ -18,7 +18,7 @@ four programs from that archive offline. It compiles the counter as an
 independent application with gpui-kms as its sole direct dependency.
 Set `CARGO_TARGET_DIR` to an absolute path to reuse cached builds.
 
-Use `scripts/check-standalone-consumer.sh dist/gpui-kms-0.1.0-experimental.1.tar.gz`
+Use `scripts/check-standalone-consumer.sh dist/gpui-kms-0.1.0-experimental.tar.gz`
 to compile a separate Git consumer locally. It exercises the command line
 without opening the seat or taking over a display.
 

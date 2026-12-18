@@ -7,9 +7,9 @@ directory. Choose **one** archive name. Run each command only after the
 previous command succeeds.
 
 ```sh
-archive=gpui-kms-0.1.0-experimental.1-x86_64-unknown-linux-gnu.tar.gz
+archive=gpui-kms-0.1.0-experimental-x86_64-unknown-linux-gnu.tar.gz
 # For source, use this assignment instead.
-# archive=gpui-kms-0.1.0-experimental.1.tar.gz
+# archive=gpui-kms-0.1.0-experimental.tar.gz
 awk -v name="$archive" '$2 == name' SHA256SUMS | sha256sum -c -
 tar -xzf "$archive"
 cd "${archive%.tar.gz}"

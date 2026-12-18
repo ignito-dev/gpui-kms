@@ -24,7 +24,7 @@ import tomllib
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.1.0-experimental.1"
+VERSION = "0.1.0-experimental"
 TARGET = "x86_64-unknown-linux-gnu"
 SOURCE = f"gpui-kms-{VERSION}"
 BUNDLE = f"{SOURCE}-{TARGET}"

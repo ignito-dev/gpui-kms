@@ -96,14 +96,14 @@ dependencies = [
 
 [[package]]
 name = "gpui-kms-mode"
-version = "0.1.0-experimental.1"
+version = "0.1.0-experimental"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "gpui-kms-probe"
-version = "0.1.0-experimental.1"
+version = "0.1.0-experimental"
 dependencies = [
  "ash",
  "drm",

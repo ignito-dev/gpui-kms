@@ -5,7 +5,7 @@ resolver = "3"
 publish = false
 name = "gpui-kms-probe"
 description = "Reports whether a Linux board can run gpui-kms: DRM connectors, modes, planes, Vulkan display support and input devices"
-version = "0.1.0-experimental.1"
+version = "0.1.0-experimental"
 edition = "2024"
 license = "MIT"
 

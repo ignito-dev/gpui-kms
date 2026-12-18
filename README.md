@@ -4,7 +4,7 @@ Run one [GPUI](https://gpui.rs/) window fullscreen on Linux without a
 desktop, Wayland or X11. gpui-kms uses Vulkan and DRM/KMS for display
 and libinput for touch, keyboard and pointer events.
 
-**0.1.0-experimental.1** · For evaluation on a dedicated machine with a
+**0.1.0-experimental** · For evaluation on a dedicated machine with a
 recovery console. The API may change.
 
 <img src="assets/standalone.png" width="600" alt="The GPUI touch counter and its two-step Exit button, rendered offscreen">
@@ -51,7 +51,7 @@ add gpui-kms as a local dependency.
 
 ```toml
 [dependencies]
-gpui-kms = { path = "../gpui-kms-0.1.0-experimental.1" }
+gpui-kms = { path = "../gpui-kms-0.1.0-experimental" }
 ```
 
 1. Copy `examples/standalone.rs` from gpui-kms to your project's `src/main.rs`.

@@ -2,7 +2,7 @@
 # Check that the gpui-kms source archive can be consumed as an independent
 # Cargo dependency, without path overrides, vendor scripts or repository patches.
 #
-# Usage: scripts/check-standalone-consumer.sh gpui-kms-0.1.0-experimental.1.tar.gz
+# Usage: scripts/check-standalone-consumer.sh gpui-kms-0.1.0-experimental.tar.gz
 #
 # The archive is unpacked into a fresh temporary directory outside the
 # repository. Its files are imported into a throwaway local Git repository at a
@@ -20,7 +20,7 @@ unset GPUI_KMS_DEVICE GPUI_KMS_CONNECTOR
 # A caller's Git environment must not redirect the temporary import.
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
 
-readonly VERSION=0.1.0-experimental.1
+readonly VERSION=0.1.0-experimental
 readonly NAME=gpui-kms-$VERSION
 readonly GPUI_VERSION=0.3.0
 readonly WGPU_VERSION=31.0.1

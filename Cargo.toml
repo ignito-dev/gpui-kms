@@ -6,7 +6,7 @@ exclude = ["probe", "packages/gpui-kms-renderer"]
 [package]
 name = "gpui-kms"
 description = "Fullscreen GPUI applications on Linux DRM/KMS with Vulkan and libinput"
-version = "0.1.0-experimental.1"
+version = "0.1.0-experimental"
 edition = "2024"
 license = "MIT AND Apache-2.0"
 publish = false
@@ -31,8 +31,8 @@ drm = "0.15"
 drm-ffi = "0.9"
 futures = "0.3"
 gpui = { version = "=0.3.0", default-features = false }
-gpui-kms-mode = { version = "=0.1.0-experimental.1", path = "packages/gpui-kms-mode" }
-gpui_renderer_wgpu = { package = "gpui-kms-renderer", version = "=0.1.0-experimental.1", path = "packages/gpui-kms-renderer" }
+gpui-kms-mode = { version = "=0.1.0-experimental", path = "packages/gpui-kms-mode" }
+gpui_renderer_wgpu = { package = "gpui-kms-renderer", version = "=0.1.0-experimental", path = "packages/gpui-kms-renderer" }
 libc = "0.2"
 libseat = { version = "=0.2.4", default-features = false }
 linux-raw-sys = { version = "0.12", features = ["general", "ioctl"] }
