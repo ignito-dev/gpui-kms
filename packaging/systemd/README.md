@@ -17,9 +17,10 @@ Keep a maintenance console available while you adapt it to your system.
   authorized for the seatd socket on this image. The account must be allowed
   to control its assigned VT and use the target Vulkan driver. Check device,
   input and seat access locally. Avoid broad device permissions.
-- Stage a matching standalone `hello` executable at
-  `/usr/local/bin/gpui-kms-hello` with its runtime libraries, Vulkan ICD,
-  fonts and xkb data. Set both output variables to the intended primary DRM
+- Build the panel with `cargo build --release --locked --example hello` from
+  the project root. Install `target/release/examples/hello` as
+  `/usr/local/bin/gpui-kms-hello`. Provide its runtime libraries, Vulkan ICD,
+  fonts and XKB data. Set both output variables to the intended primary DRM
   node and connected kernel connector. The example values are board-specific.
   The service runs the executable directly so systemd monitors its main PID.
 - Review the unit in the target image and run

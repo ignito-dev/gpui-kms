@@ -9,36 +9,28 @@ recovery console. The API may change.
 
 <img src="assets/standalone.png" width="600" alt="The GPUI touch counter and its two-step Exit button, rendered offscreen">
 
-## Try the counter
+## Build from source
 
-[Verify your download](RUNNING.md#verify-a-download) before extracting it.
-Both options below use `--check` to validate settings without opening devices.
+Use Rust 1.100.1 on Linux. Start from a Git checkout or
+[verify and extract the source archive](RUNNING.md#verify-a-download).
 
-### Native bundle
-
-On x86-64 Linux with glibc 2.35 or newer, run this in the extracted directory.
-
-```sh
-./bin/standalone --check
-```
-
-### Source archive or Git checkout
-
-Use Rust 1.100.1. On Debian or Ubuntu, install the native dependencies.
+Install a C linker, pkg-config and the development packages for libinput,
+libseat, libudev and libxkbcommon. On Debian or Ubuntu, run
 
 ```sh
 sudo apt install build-essential pkg-config libinput-dev libseat-dev \
   libudev-dev libxkbcommon-dev
 ```
 
-Build the counter from the project root.
+From the project root, build the touch counter and check the configuration
+without opening the display or input devices.
 
 ```sh
 cargo build --release --locked --example standalone
 ./target/release/examples/standalone --check
 ```
 
-### Run on a display
+## Run on a display
 
 The demo takes over the screen. From an active local text console,
 [select the display and start a 30-second run](RUNNING.md#prepare-the-console).
@@ -46,15 +38,15 @@ Tap the counter to increment it. Tap **EXIT**, then **CONFIRM EXIT** to quit.
 
 ## Build your own app
 
-Extract the source beside a new Rust project. In the project's `Cargo.toml`,
-add gpui-kms as a local dependency.
+Add gpui-kms to your project's `Cargo.toml`. Adjust the path to your
+checkout or extracted source directory.
 
 ```toml
 [dependencies]
 gpui-kms = { path = "../gpui-kms-0.1.0-experimental" }
 ```
 
-1. Copy `examples/standalone.rs` from gpui-kms to your project's `src/main.rs`.
+1. Copy [the counter example](examples/standalone.rs) to a new project's `src/main.rs`.
 2. Run `cargo run -- --check` in your project.
 3. Replace the counter with your own view using `gpui_kms::gpui`. Keep
    application setup on the main thread before starting workers.

@@ -2,24 +2,21 @@
 
 ## Verify a download
 
-Put the downloaded archive and the published `SHA256SUMS` in the same
-directory. Choose **one** archive name. Run each command only after the
-previous command succeeds.
+Place the source archive and its `.sha256` file in the same directory.
+The following commands extract the archive only if its checksum matches,
+then verify each file against the included manifest.
 
 ```sh
-archive=gpui-kms-0.1.0-experimental-x86_64-unknown-linux-gnu.tar.gz
-# For source, use this assignment instead.
-# archive=gpui-kms-0.1.0-experimental.tar.gz
-awk -v name="$archive" '$2 == name' SHA256SUMS | sha256sum -c -
-tar -xzf "$archive"
-cd "${archive%.tar.gz}"
+archive=gpui-kms-0.1.0-experimental.tar.gz
+sha256sum -c "$archive.sha256" && \
+  tar -xzf "$archive" && \
+  cd "${archive%.tar.gz}" && \
+  sha256sum -c SHA256SUMS
 ```
 
-The source archive also includes a manifest of its files. Run
-`sha256sum -c SHA256SUMS` inside the extracted source directory.
-The native archive lists executable hashes, glibc requirements and shared
-libraries in `BUILD.json`. Use the [quick start](README.md#try-the-counter)
-to check the configuration before opening any devices.
+[Build the counter](README.md#build-from-source) before continuing.
+Run the commands below from the project root using Cargo's default
+target directory.
 
 ## Prepare the console
 
@@ -31,9 +28,7 @@ to check the configuration before opening any devices.
   input devices. The backend needs DRM master. Choose a console where no
   compositor or other display application owns the card.
 - Install libinput, libseat, libudev, libxkbcommon, XKB keyboard data,
-  system fonts and the Vulkan loader and driver for the GPU. The native
-  bundle targets x86-64 Linux with glibc 2.35 or newer. It relies on the
-  machine's shared libraries.
+  system fonts and the Vulkan loader and driver for the GPU.
 - The Vulkan driver must expose `VK_KHR_display`, `VK_EXT_direct_mode_display`,
   `VK_EXT_acquire_drm_display`, `VK_EXT_physical_device_drm` and
   `VK_KHR_swapchain`. A desktop Vulkan application can work even when
@@ -41,15 +36,14 @@ to check the configuration before opening any devices.
 
 ## Inspect a machine
 
-From a native bundle, run `./bin/gpui-kms-probe --help`. To build the probe
-from source, use its separate Cargo manifest.
+Build the probe independently of GPUI using its own Cargo manifest.
 
 ```sh
 cargo build --release --locked --manifest-path probe/Cargo.toml
 ./probe/target/release/gpui-kms-probe --help
 ```
 
-Identify connected connectors before setting the output variables.
+Find the connected displays before selecting an output.
 
 ```sh
 for status in /sys/class/drm/card*-*/status; do
@@ -66,11 +60,11 @@ export GPUI_KMS_DEVICE=/dev/dri/card1
 export GPUI_KMS_CONNECTOR=DP-1
 ```
 
-Use the probe from the active local console. For a source build, substitute
-`./probe/target/release/gpui-kms-probe` for the path below.
+Run the probe on the active local console.
 
 ```sh
-./bin/gpui-kms-probe --device "$GPUI_KMS_DEVICE" --connector "$GPUI_KMS_CONNECTOR"
+./probe/target/release/gpui-kms-probe \
+  --device "$GPUI_KMS_DEVICE" --connector "$GPUI_KMS_CONNECTOR"
 ```
 
 The default probe opens devices and reports the inventory and Vulkan
@@ -81,11 +75,10 @@ Inspect any saved report for device identifiers before sharing it.
 
 ## Run the counter
 
-Keep both variables set. From the native archive, use the following
-commands. For a source build, set `demo=./target/release/examples/standalone`.
+Keep both output variables set and start a timed run.
 
 ```sh
-demo=./bin/standalone
+demo=./target/release/examples/standalone
 "$demo" --check
 timeout --signal=TERM --kill-after=5s 30s "$demo"
 ```
@@ -104,25 +97,39 @@ restore the saved console modes. A forced kill skips cleanup.
 
 ## Explore the other examples
 
-The native bundle places the examples in `bin/`. To build them from source
-run `cargo build --release --locked --example hello --example seat_smoke`
-and use `target/release/examples/` instead.
+Build both examples from the project root.
 
-- Run `timeout --signal=TERM --kill-after=5s 30s ./bin/hello` with both
-  variables still set. Hold the press target, slide out and release to see
-  cancellation. Try the tap control, scroll the list and start or stop the
-  animation. Use the two-step exit control. Without either variable,
-  `hello` scans for an output automatically.
-- To check seat access to a known touchscreen, replace `eventN` in
-  `timeout 10s ./bin/seat_smoke --open-touch /dev/input/eventN` with the
-  actual input node. This opens and closes the device without reading
-  events. Run it separately from the graphical examples.
+```sh
+cargo build --release --locked --example hello --example seat_smoke
+```
+
+### Touch diagnostics
+
+With both output variables set, run the diagnostics panel.
+
+```sh
+timeout --signal=TERM --kill-after=5s 30s ./target/release/examples/hello
+```
+
+Hold the press target, slide out and release to see cancellation. Try the
+tap control, scroll the list and start or stop the animation. Use the
+two-step exit control. If neither variable is set, `hello` scans for an
+output automatically.
+
+### Touchscreen access
+
+Close the graphical examples first. Replace `eventN` with your touchscreen's
+input node. The seat check opens and closes the device without reading events.
+
+```sh
+timeout 10s ./target/release/examples/seat_smoke --open-touch /dev/input/eventN
+```
 
 ## Troubleshooting and recovery
 
 | Symptom | Action |
 | --- | --- |
-| The loader reports a missing library | Check the library names in `BUILD.json`. Install matching runtime packages or build from source on the target. |
+| The loader reports a missing library | Run `ldd ./target/release/examples/standalone` and install the missing runtime libraries. |
 | The counter rejects the VT | Sign in on the active local text console. Check that the session owns the seat. |
 | DRM master is unavailable | Check for another display owner. Use an idle, dedicated console and verify logind or seatd access. |
 | The probe finds no matching mode or display | Check the card, connector, kernel driver and Vulkan driver. Review the reported DRM and Vulkan modes. |

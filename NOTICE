@@ -26,7 +26,3 @@ existing rendering behavior.
 Upstream renderer archive
 https://static.crates.io/crates/gpui_renderer_wgpu/gpui_renderer_wgpu-0.3.0.crate
 SHA-256 4e18c61ed6fc8c58788a14d847138a601f80e35298c7a51c03e5063624ab1a60
-
-The native bundle includes THIRD-PARTY-NOTICES.txt, DEPENDENCIES.json
-and the corresponding texts in licenses/. Shared system libraries are
-provided by your Linux distribution.
