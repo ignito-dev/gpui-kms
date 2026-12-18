@@ -1,0 +1,67 @@
+{
+  "accesskit-0.24.1": {
+    "license": "MIT OR Apache-2.0",
+    "sha256": "b30df9a48463d1c99c6a66cdee623b1b0832c3811d58a80b338268d71cea190e",
+    "source": "https://github.com/AccessKit/accesskit/blob/a55d3e1a18bb9ef0e4bccc9083fb13c3e0ad8969/LICENSE-APACHE"
+  },
+  "drm-fourcc-2.2.0": {
+    "license": "MIT",
+    "sha256": "8681d393bdf279ee7a9dd8be38d314e5cfbfda8b77326b16bc7d1c90a0001996",
+    "source": "https://deb.debian.org/debian/pool/main/r/rust-drm-fourcc/rust-drm-fourcc_2.2.0-4.debian.tar.xz (debian/copyright, Files: *)"
+  },
+  "harfrust-0.5.2": {
+    "license": "MIT",
+    "sha256": "3a7c3f0b887abb7c638faf022d29257418458614c6724b120ceeffb279f9c7d2",
+    "source": "https://github.com/harfbuzz/harfrust/blob/efdae3142ab76a2f1524d72cff9e3dfdc5afd7ca/LICENSE"
+  },
+  "libseat-0.2.4": {
+    "license": "MIT",
+    "sha256": "40cc30d605648ca5d6ae7b240b2320f5adcfcd77d895bdb03ce62e4617a52bb0",
+    "source": "https://deb.debian.org/debian/pool/main/r/rust-libseat/rust-libseat_0.2.4-1.debian.tar.xz (debian/copyright, Files: *)"
+  },
+  "libseat-sys-0.2.0": {
+    "license": "MIT",
+    "sha256": "40cc30d605648ca5d6ae7b240b2320f5adcfcd77d895bdb03ce62e4617a52bb0",
+    "source": "https://deb.debian.org/debian/pool/main/r/rust-libseat-sys/rust-libseat-sys_0.2.0-1.debian.tar.xz (debian/copyright, Files: *)"
+  },
+  "lyon_geom-1.0.20": {
+    "license": "MIT OR Apache-2.0",
+    "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e",
+    "source": "https://github.com/nical/lyon/blob/db98d26a1a90076a7a894262dcb51117eef643c8/LICENSE-MIT"
+  },
+  "lyon_path-1.0.19": {
+    "license": "MIT OR Apache-2.0",
+    "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e",
+    "source": "https://github.com/nical/lyon/blob/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-MIT"
+  },
+  "profiling-1.0.18": {
+    "license": "MIT OR Apache-2.0",
+    "sha256": "e64891b51361725890d69bafa508ad013bc92aeef99054caecb6f5ce5f7dfd51",
+    "source": "https://github.com/aclysma/profiling/blob/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-MIT"
+  },
+  "profiling-procmacros-1.0.18": {
+    "license": "MIT OR Apache-2.0",
+    "sha256": "e64891b51361725890d69bafa508ad013bc92aeef99054caecb6f5ce5f7dfd51",
+    "source": "https://github.com/aclysma/profiling/blob/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-MIT"
+  },
+  "seahash-4.1.0": {
+    "license": "MIT",
+    "sha256": "decf53a1b5a6832570d33ff25e43b2c5810dde1416a937fd9abab840d4d2f488",
+    "source": "https://deb.debian.org/debian/pool/main/r/rust-seahash/rust-seahash_4.1.0-1.debian.tar.xz (debian/copyright, Files: *)"
+  },
+  "spirv-0.4.0+sdk-1.4.341.0": {
+    "license": "Apache-2.0",
+    "sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+    "source": "https://github.com/gfx-rs/rspirv/blob/8afc3d0ac8e158128cd1410bb2e4b4c26ab11bb4/LICENSE"
+  },
+  "svg_fmt-0.4.5": {
+    "license": "MIT/Apache-2.0",
+    "sha256": "7e98bed7f100747aaae7d82ab94fbe6b76fd6b84b09a3aaa413bff8196d0fbb1",
+    "source": "https://github.com/nical/rust_debug/blob/93f414cd572b5c2781df93dbdc068ed13443d05a/LICENSE"
+  },
+  "taffy-0.16.1": {
+    "license": "MIT",
+    "sha256": "f97daf1a0124413dccf399a4e6626b4b74acd05282f80b6d64ac82225650b77a",
+    "source": "https://github.com/DioxusLabs/taffy/blob/d0ab9cf7344d702d2d24774d31e5237bde989c14/LICENSE"
+  }
+}

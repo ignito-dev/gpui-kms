@@ -1,0 +1,32 @@
+gpui-kms 0.1.0-experimental.1
+
+The gpui-kms contributors provide the backend, mode selector, probe and
+examples under the MIT license in LICENSE, except for the GPUI adaptations
+identified below.
+
+GPUI
+Copyright 2022 - 2025 Zed Industries, Inc.
+Apache License, Version 2.0 (LICENSE-APACHE)
+https://github.com/zed-industries/gpui
+Revision 531fd5df2f7fb9c6f8406f885c5254dfa5755ba9
+
+The dispatcher, keyboard translation and pointer click helpers in
+src/dispatcher.rs, src/keyboard.rs and src/input/pointer.rs adapt code
+from gpui_platform_linux 0.3.0 for the KMS event loop and input devices.
+
+The source package includes a modified gpui_renderer_wgpu 0.3.0 in
+packages/gpui-kms-renderer. The gpui-kms contributors renamed and
+versioned the package, removed upstream benchmarks and dependencies used
+only for development, and disabled the standalone renderer test target.
+The renderer accepts a caller-created surface through new_with_surface.
+The text system omits tests requiring upstream font assets and clarifies
+the fallback for icon fonts. Shader and retry comments explain the
+existing rendering behavior.
+
+Upstream renderer archive
+https://static.crates.io/crates/gpui_renderer_wgpu/gpui_renderer_wgpu-0.3.0.crate
+SHA-256 4e18c61ed6fc8c58788a14d847138a601f80e35298c7a51c03e5063624ab1a60
+
+The native bundle includes THIRD-PARTY-NOTICES.txt, DEPENDENCIES.json
+and the corresponding texts in licenses/. Shared system libraries are
+provided by your Linux distribution.

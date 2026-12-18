@@ -1,0 +1,19 @@
+[workspace]
+resolver = "3"
+
+[package]
+publish = false
+name = "gpui-kms-probe"
+description = "Reports whether a Linux board can run gpui-kms: DRM connectors, modes, planes, Vulkan display support and input devices"
+version = "0.1.0-experimental.1"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+gpui-kms-mode = { path = "../packages/gpui-kms-mode", features = ["serde"] }
+ash = { version = "0.38", features = ["loaded"] }
+drm = "0.15"
+drm-ffi = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libc = "0.2"

@@ -1,0 +1,57 @@
+[workspace]
+resolver = "3"
+members = ["packages/gpui-kms-mode"]
+exclude = ["probe", "packages/gpui-kms-renderer"]
+
+[package]
+name = "gpui-kms"
+description = "Fullscreen GPUI applications on Linux DRM/KMS with Vulkan and libinput"
+version = "0.1.0-experimental.1"
+edition = "2024"
+license = "MIT AND Apache-2.0"
+publish = false
+
+[features]
+default = []
+# Test-only GPUI APIs (TestAppContext and friends). Opt in explicitly:
+# cargo test --locked --features test-support
+# Examples and normal builds never enable it.
+test-support = ["gpui/test-support"]
+
+[[test]]
+name = "touch_cancel_recognizer"
+path = "tests/touch_cancel_recognizer.rs"
+required-features = ["test-support"]
+
+[dependencies]
+anyhow = "1"
+ash = { version = "0.38", default-features = false, features = ["std", "debug"] }
+calloop = "0.14"
+drm = "0.15"
+drm-ffi = "0.9"
+futures = "0.3"
+gpui = { version = "=0.3.0", default-features = false }
+gpui-kms-mode = { version = "=0.1.0-experimental.1", path = "packages/gpui-kms-mode" }
+gpui_renderer_wgpu = { package = "gpui-kms-renderer", version = "=0.1.0-experimental.1", path = "packages/gpui-kms-renderer" }
+libc = "0.2"
+libseat = { version = "=0.2.4", default-features = false }
+linux-raw-sys = { version = "0.12", features = ["general", "ioctl"] }
+log = "0.4"
+nix = { version = "0.29", features = ["signal"] }
+raw-window-handle = "0.6"
+udev = "0.9"
+uuid = { version = "1", features = ["v5"] }
+wgpu = { version = "=31.0.1", default-features = false, features = ["drm", "vulkan"] }
+xkbcommon = { version = "0.8", default-features = false }
+
+[dev-dependencies]
+# The test-support feature above is the only way to enable GPUI's test-only
+# APIs. Keeping it out of dev-dependencies stops examples from linking them.
+gpui = { version = "=0.3.0", default-features = false }
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+lto = "thin"
+strip = "debuginfo"

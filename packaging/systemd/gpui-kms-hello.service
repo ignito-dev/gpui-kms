@@ -1,0 +1,29 @@
+# Experimental system unit for a reserved, already active local tty1.
+# Read README.md and adapt the account, seatd socket group and display pin.
+[Unit]
+Description=Standalone GPUI KMS diagnostics panel
+Requires=seatd.service
+After=seatd.service
+StartLimitIntervalSec=180s
+StartLimitBurst=3
+
+[Service]
+Type=notify
+NotifyAccess=main
+User=gpui-kms
+SupplementaryGroups=seat
+Environment=LIBSEAT_BACKEND=seatd
+Environment=GPUI_KMS_DEVICE=/dev/dri/card1
+Environment=GPUI_KMS_CONNECTOR=DP-1
+ExecStart=/usr/local/bin/gpui-kms-hello
+StandardInput=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+StandardOutput=journal
+StandardError=journal
+TimeoutStartSec=30s
+WatchdogSec=10s
+TimeoutAbortSec=5s
+TimeoutStopSec=10s
+Restart=on-failure
+RestartSec=5s

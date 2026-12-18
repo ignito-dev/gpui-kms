@@ -1,0 +1,10 @@
+[package]
+publish = false
+name = "gpui-kms-mode"
+description = "Driver-independent DRM and Vulkan display mode selection"
+version = "0.1.0-experimental.1"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"], optional = true }
